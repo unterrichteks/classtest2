@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 2 – Fit für die Klassenarbeit</title>
+<meta name="claude:search" content="Interaktive Übungsseite für Englisch Klasse 6 zur Vorbereitung auf eine Klassenarbeit: Vokabeln, Adjektive und Adverbien, Steigerung der Adjektive, Possessivpronomen und Dialoge schreiben. Schülerinnen und Schüler tippen, ziehen, ordnen zu und wählen aus und bekommen sofort Rückmeldung. Orange-weiße, freundliche Oberfläche mit Niveaustufen und Hilfekarten, ähnlich einem digitalen Arbeitsheft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--soft:#fff6e8;--card:#ffffff;--line:#ecdcc2;--ink:#1f1c18;--mut:#6b6358;--orD:#b86a00;--bl:#1f7fbf;--blS:#e3f2fb;--gr:#5f7a00;--grS:#f2f7d6;--ok:#178a4a;--okS:#e2f6ea;--no:#c9341f;--noS:#fde7e3;--or:#f39200;--sh:0 2px 0 var(--line)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121417;--soft:#1d1a15;--card:#1c1f24;--line:#343840;--ink:#f2eee7;--mut:#a8a196;--orD:#ffb547;--bl:#6cc0f5;--blS:#16283a;--gr:#c6dd4e;--grS:#232a12;--ok:#4fd18b;--okS:#123323;--no:#ff7a68;--noS:#3a1914}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121417;--soft:#1d1a15;--card:#1c1f24;--line:#343840;--ink:#f2eee7;--mut:#a8a196;--orD:#ffb547;--bl:#6cc0f5;--blS:#16283a;--gr:#c6dd4e;--grS:#232a12;--ok:#4fd18b;--okS:#123323;--no:#ff7a68;--noS:#3a1914}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;touch-action:manipulation;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.btn{min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.tip{border-bottom:2px dotted currentColor;cursor:pointer;position:relative}
+.tip.qm{display:inline-grid;place-items:center;width:24px;height:24px;border:0;border-radius:50%;background:var(--blS);color:var(--bl);font-weight:800;font-size:14px;vertical-align:middle;margin-left:4px}
+.tip.open::after{content:attr(data-tip);position:absolute;left:50%;transform:translateX(calc(-50% + var(--tx,0px)));bottom:calc(100% + 8px);background:var(--ink);color:var(--bg);padding:7px 11px;border-radius:10px;font:600 14px/1.35 Nunito,sans-serif;width:max-content;max-width:230px;z-index:30;white-space:normal;text-align:left;pointer-events:none}
+@media (hover:hover){.tip:hover::after{content:attr(data-tip);position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 8px);background:var(--ink);color:var(--bg);padding:7px 11px;border-radius:10px;font:600 14px/1.35 Nunito,sans-serif;width:max-content;max-width:230px;z-index:30;white-space:normal;text-align:left;pointer-events:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ PASSWORD GATE ============ -->
+<style>
+#gate,#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;overflow:auto}
+#gate{background:var(--or)}
+#gate form{background:var(--card);border-radius:24px;padding:32px 28px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.15)}
+#gate h1{font-size:40px;margin:8px 0 6px}
+#gate p{color:var(--mut);margin:0 0 20px}
+#gate input{width:100%;font-size:22px;text-align:center;letter-spacing:.15em;padding:10px;border:3px solid var(--line);border-radius:14px;background:var(--bg);margin-bottom:12px}
+#gate .err{color:var(--no);font-weight:800;min-height:1.5em;margin:4px 0 0}
+#gate .lamp{width:84px;height:84px}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+</style>
+<div id="gate">
+  <form id="gateForm" autocomplete="off">
+    <svg class="lamp" viewBox="0 0 84 84" aria-hidden="true"><path d="M30 10h24l-4 18H34z" fill="#1f1c18"/><path d="M34 28h16l26 52H8z" fill="#ffd27a" opacity=".85"/><circle cx="42" cy="30" r="5" fill="#fff"/></svg>
+    <h1>In the spotlight</h1>
+    <p>Gib das Passwort ein, um zu starten.</p>
+    <label for="pw" class="vh" style="position:absolute;left:-9999px">Passwort</label>
+    <input id="pw" type="password" placeholder="Passwort" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+    <button class="btn" type="submit" style="width:100%">Öffnen</button>
+    <p class="err" id="pwErr" role="alert"></p>
+  </form>
+</div>
+
+<!-- ============ INTRO MODAL ============ -->
+<style>
+#intro{background:rgba(20,16,10,.55);display:none}
+#intro .box{background:var(--card);border-radius:24px;max-width:720px;width:100%;padding:28px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);-webkit-overflow-scrolling:touch;overflow:auto}
+#intro h2{font-size:34px;margin-bottom:6px}
+#intro .lead{color:var(--mut);margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.steps div{border-radius:16px;padding:12px 14px;font-weight:800}
+.steps small{display:block;font-weight:600;color:var(--mut)}
+.s1{background:var(--blS)}.s2{background:var(--grS)}.s3{background:var(--soft)}
+.howto{display:grid;gap:10px;padding:0;margin:0 0 18px;list-style:none}
+.howto li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start}
+.howto b.ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--orD);font-family:"Baloo 2";font-size:20px}
+.agree{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-weight:800;cursor:pointer}
+.agree input{width:26px;height:26px;accent-color:var(--or)}
+@media(max-width:600px){.steps{grid-template-columns:1fr}}
+</style>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introH">
+  <div class="box">
+    <h2 id="introH">Hallo! Das ist deine Übungsseite für die Klassenarbeit</h2>
+    <p class="lead">Hier wiederholst du alles aus Unit 2 „In the spotlight“. Du brauchst ungefähr 60 Minuten.</p>
+    <div class="steps">
+      <div class="s1">Teil 1: Vokabeln<small>ca. 13 Minuten</small></div>
+      <div class="s2">Teil 2: Grammatik<small>ca. 34 Minuten</small></div>
+      <div class="s3">Teil 3: Dialog schreiben<small>ca. 14 Minuten</small></div>
+    </div>
+    <ul class="howto">
+      <li><b class="ic">●</b><div><b>Drei Niveaus.</b> ●○○ Basis (AFB I) – ●●○ Aufbau (AFB II) – ●●● Profi (AFB III). Die Aufgaben werden von oben nach unten schwieriger. Ist ●○○ ganz leicht für dich? Dann darfst du zu ●●○ springen.</div></li>
+      <li><b class="ic">✓</b><div><b>Sofort Feedback.</b> Drücke „Prüfen“. Grün heißt richtig, Rot heißt: Versuch es nochmal. Erst danach kannst du dir die Lösung zeigen lassen.</div></li>
+      <li><b class="ic">↔</b><div><b>Verschiedene Aufgaben.</b> Du tippst Wörter ein, ziehst Kärtchen in Felder (oder tippst erst das Kärtchen und dann das Feld an), wählst aus, bringst Sätze in die richtige Reihenfolge und schreibst selbst.</div></li>
+      <li><b class="ic">?</b><div><b>Hilfekarten.</b> Klappe „Hilfekarte aufklappen“ auf. Fahre mit der Maus über <span class="tip" tabindex="0" data-tip="So sieht ein Tipp aus! Auf dem Tablet: einfach antippen.">gepunktete Wörter</span> oder das kleine <span class="tip qm" tabindex="0" data-tip="Hier steckt ein Tipp.">?</span>, dann siehst du einen Tipp.</div></li>
+      <li><b class="ic">G</b><div><b>Erst die Regel, dann die Übung.</b> In der Grammatik beantwortest du zuerst Fragen zur Regel. Danach wendest du sie an.</div></li>
+      <li><b class="ic">%</b><div><b>Auswertung.</b> Am Ende siehst du, was du schon gut kannst und was du noch wiederholen solltest. Versuche es zuerst ohne Buch!</div></li>
+    </ul>
+    <label class="agree"><input type="checkbox" id="agree"> Ich habe verstanden, wie die Seite funktioniert.</label>
+    <button class="btn" id="startBtn" type="button" disabled style="width:100%">Los geht's!</button>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<style>
+header.top{background:var(--or);color:#1f1c18;position:relative;overflow:hidden}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;gap:10px;align-items:center;font-family:"Baloo 2";font-weight:800;font-size:22px;line-height:1}
+.brand .u{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--or);font-size:26px;border:4px solid #ffe3b3}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#fff;color:#1f1c18;border:0;font-weight:800}
+.meter{width:120px;height:10px;border-radius:9px;background:#ffe3b3;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#178a4a;transition:width .4s}
+nav.tabs{background:var(--bg);border-bottom:2px solid var(--line);position:sticky;top:0;z-index:20}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.tabs button{flex:none;min-height:44px;border:0;border-radius:12px;padding:6px 16px;background:transparent;font-weight:800;color:var(--mut)}
+nav.tabs button[aria-current=true]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="u">2</span><span>In the spotlight<br><small style="font-size:15px;font-family:Nunito;font-weight:800">Fit für die Klassenarbeit</small></span></div>
+    <div class="tools">
+      <span class="pill" title="Dein Fortschritt"><span class="meter"><i id="meterBar"></i></span><span id="meterTxt">0 %</span></span>
+      <button class="pill" id="timerBtn" type="button" aria-label="60-Minuten-Timer starten oder pausieren"><span id="timerTxt">60:00</span><span id="timerIc">▶</span></button>
+      <button class="pill" id="helpBtn" type="button">Anleitung</button>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Teile">
+  <div class="wrap" id="tabs">
+    <button data-v="start" type="button">Start</button>
+    <button data-v="vokabeln" type="button">1 Vokabeln</button>
+    <button data-v="grammatik" type="button">2 Grammatik</button>
+    <button data-v="dialog" type="button">3 Dialog</button>
+    <button data-v="auswertung" type="button">Auswertung</button>
+  </div>
+</nav>
+
+<!-- ============ START VIEW ============ -->
+<style>
+.view{display:none}.view.on{display:block}
+.hero{background:var(--soft);padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(34px,6vw,52px);max-width:15ch}
+.hero p{max-width:60ch;color:var(--mut);font-size:18px}
+.cone{position:absolute;right:-40px;top:-20px;width:min(380px,48vw);opacity:.9;pointer-events:none}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;position:relative}
+.pcard{border:0;text-align:left;border-radius:22px;padding:20px;background:var(--card);box-shadow:0 4px 0 var(--line);display:grid;gap:8px}
+.pcard h2{font-size:28px}
+.pcard .n{font-family:"Baloo 2";font-size:44px;line-height:.9}
+.pcard.v .n{color:var(--bl)}.pcard.g .n{color:var(--gr)}.pcard.d .n{color:var(--orD)}
+.pcard ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 8px}
+.path div{border:2px solid var(--line);border-radius:16px;padding:14px}
+.path b{display:block;font-size:20px;letter-spacing:.08em}
+@media(max-width:760px){.parts,.path{grid-template-columns:1fr}.cone{opacity:.35}}
+</style>
+<main>
+<section class="view" id="v-start">
+  <div class="hero">
+    <svg class="cone" viewBox="0 0 380 340" aria-hidden="true"><path d="M150 0h80l-14 60h-52z" fill="#1f1c18"/><path d="M164 60h52l150 280H14z" fill="#f39200" opacity=".28"/><path d="M178 60h24l90 280H88z" fill="#f39200" opacity=".25"/><ellipse cx="190" cy="330" rx="150" ry="14" fill="#f39200" opacity=".35"/></svg>
+    <div class="wrap">
+      <h1>Bereit für die Klassenarbeit?</h1>
+      <p>Arbeite die drei Teile der Reihe nach durch. Jede Aufgabe zeigt dir, wie schwer sie ist und wie lange du ungefähr brauchst.</p>
+      <div class="parts" id="partCards"></div>
+      <div class="path">
+        <div><b>●○○</b><strong>Basis · AFB I</strong><br>Wiedergeben: Wörter und Regeln erkennen und zuordnen.</div>
+        <div><b>●●○</b><strong>Aufbau · AFB II</strong><br>Anwenden: Formen bilden und in Sätze einsetzen.</div>
+        <div><b>●●●</b><strong>Profi · AFB III</strong><br>Selbst gestalten: Fehler finden, umformen, eigene Texte schreiben.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART VIEWS (shared styles) ============ -->
+<style>
+.phead{padding:28px 0 18px}
+.phead.v{background:var(--blS)}.phead.g{background:var(--grS)}.phead.d{background:var(--soft)}
+.phead h2{font-size:clamp(30px,5vw,44px)}
+.phead p{margin:8px 0 0;color:var(--mut);max-width:65ch}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.filter button{min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:4px 14px;font-weight:800}
+.filter button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.sub{margin:30px 0 4px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.sub h3{font-size:28px;color:var(--gr)}
+.sub p{margin:0;color:var(--mut)}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.subnav a{color:var(--ink);font-weight:800;background:var(--card);border-radius:10px;padding:8px 12px;text-decoration:none;border:2px solid var(--line)}
+.list{display:grid;gap:18px;padding:18px 0 10px}
+.next{display:flex;justify-content:flex-end;padding:10px 0 40px}
+.hide{display:none!important}
+</style>
+<section class="view" id="v-vokabeln">
+  <div class="phead v"><div class="wrap">
+    <h2>Teil 1: Vokabeln</h2>
+    <p>Theater, Körper, Körpersprache, Präsentation und Kleidung – Buch S. 246–250. Ungefähr 13 Minuten.</p>
+    <div class="filter" data-part="v"></div>
+  </div></div>
+  <div class="wrap"><div class="list" id="list-v"></div><div class="next"><button class="btn" data-go="grammatik" type="button">Weiter zu Teil 2: Grammatik →</button></div></div>
+</section>
+
+<section class="view" id="v-grammatik">
+  <div class="phead g"><div class="wrap">
+    <h2>Teil 2: Grammatik</h2>
+    <p>In jedem Bereich beantwortest du zuerst Fragen zur Regel. Danach wendest du sie an. Ungefähr 34 Minuten.</p>
+    <div class="subnav"><a href="#g-A">A Adjektiv oder Adverb?</a><a href="#g-B">B Steigerung</a><a href="#g-C">C Possessivpronomen</a></div>
+    <div class="filter" data-part="g"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="sub" id="g-A"><h3>A Adjektiv oder Adverb?</h3><p>Buch S. 178/179 · AB 2</p></div>
+    <div class="list" id="list-gA"></div>
+    <div class="sub" id="g-B"><h3>B Steigerung der Adjektive</h3><p>Buch S. 180–183 · AB 3 und AB 4</p></div>
+    <div class="list" id="list-gB"></div>
+    <div class="sub" id="g-C"><h3>C Possessivpronomen</h3><p>Buch S. 184</p></div>
+    <div class="list" id="list-gC"></div>
+    <div class="next"><button class="btn" data-go="dialog" type="button">Weiter zu Teil 3: Dialog →</button></div>
+  </div>
+</section>
+
+<!-- ============ DIALOG VIEW ============ -->
+<style>
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.topic{border:3px solid var(--line);border-radius:18px;background:var(--card);padding:14px 16px;text-align:left;display:grid;gap:4px}
+.topic b{font-family:"Baloo 2";font-size:22px}
+.topic span{color:var(--mut);font-size:15px}
+.topic[aria-pressed=true]{border-color:var(--or);box-shadow:0 4px 0 var(--or)}
+@media(max-width:600px){.topics{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-dialog">
+  <div class="phead d"><div class="wrap">
+    <h2>Teil 3: Einen Dialog schreiben</h2>
+    <p>Wähle dein Thema. Du übst erst mit Hilfen und schreibst am Ende deinen eigenen Dialog. Ungefähr 14 Minuten.</p>
+    <div class="topics">
+      <button class="topic" data-t="f" type="button"><b>Freundschaft</b><span>„More than clothes“ – Was macht einen guten Freund aus?</span></button>
+      <button class="topic" data-t="k" type="button"><b>Kleidung</b><span>Kostüme aussuchen, Kleidung vergleichen, Komplimente machen</span></button>
+    </div>
+    <div class="filter" data-part="d"></div>
+  </div></div>
+  <div class="wrap"><div class="list" id="list-d"></div><div class="next"><button class="btn" data-go="auswertung" type="button">Zur Auswertung →</button></div></div>
+</section>
+
+<!-- ============ RESULTS VIEW ============ -->
+<style>
+.res{display:grid;gap:14px;padding:22px 0}
+.area{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 60px;gap:12px;align-items:center;font-weight:800}
+.area .bar{height:16px}
+.recs{display:grid;gap:10px;padding:0;list-style:none;margin:6px 0 0}
+.recs li{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.recs li.good{border-color:var(--ok)}
+table.sc{width:100%;border-collapse:collapse;font-size:15px}
+table.sc td,table.sc th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+@media(max-width:600px){.area{grid-template-columns:1fr 50px}.area .bar{grid-column:1/-1;order:3}}
+</style>
+<section class="view" id="v-auswertung">
+  <div class="phead"><div class="wrap">
+    <h2>Deine Auswertung</h2>
+    <p>Hier siehst du, wie viele Punkte du in jedem Bereich hast. Es zählt immer dein bester Versuch.</p>
+  </div></div>
+  <div class="wrap res" id="resBox"></div>
+</section>
+</main>
+
+<!-- ============ EXERCISE CARD STYLES ============ -->
+<style>
+.ex{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 20px 16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:14px;font-weight:800}
+.lv{padding:3px 10px;border-radius:999px}
+.l1{background:var(--okS);color:var(--ok)}.l2{background:var(--soft);color:var(--orD)}.l3{background:var(--noS);color:var(--no)}
+.tag{padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
+.pts{margin-left:auto;color:var(--ok)}
+.ex h3{font-size:24px;margin-bottom:4px}
+.ex h3 .no{color:var(--orD)}
+.instr{margin:0 0 10px}
+details.help{background:var(--blS);border-radius:14px;margin:0 0 12px}
+details.help summary{cursor:pointer;padding:10px 14px;font-weight:800;color:var(--bl);min-height:44px;list-style-position:inside}
+details.help>div{padding:0 16px 12px}
+details.help table{border-collapse:collapse;font-size:15px;margin:6px 0}
+details.help td,details.help th{padding:3px 12px 3px 0;text-align:left}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fb{margin:10px 0 0;font-weight:800;min-height:1em}
+.fb.good{color:var(--ok)}.fb.mid{color:var(--orD)}.fb.bad{color:var(--no)}
+/* inputs */
+.items{margin:0;padding-left:26px;display:grid;gap:10px}
+.items li{line-height:2.1}
+input.ans,select.ans{min-height:42px;border:2px solid var(--line);border-radius:10px;padding:4px 8px;background:var(--bg);font-size:16px;max-width:100%}
+input.ans{font-weight:700}
+.ans.ok{border-color:var(--ok);background:var(--okS)}
+.ans.no{border-color:var(--no);background:var(--noS)}
+.ans.shown{border-color:var(--bl);background:var(--blS)}
+.first{font-weight:800;color:var(--mut)}
+.forms{width:100%;border-collapse:collapse}
+.forms th{text-align:left;font-size:14px;color:var(--mut);padding:4px}
+.forms td{padding:4px}
+.forms td:first-child{font-weight:800}
+.forms input{width:100%}
+/* mc */
+.qs{display:grid;gap:12px}
+.q{border-radius:14px;background:var(--bg);border:1px solid var(--line);padding:10px 12px}
+.q p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:6px 14px;font-weight:700}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:var(--okS);color:var(--ok)}
+.opt.no{border-color:var(--no);background:var(--noS);color:var(--no);text-decoration:line-through}
+.q .msg{margin:6px 0 0;font-size:15px;font-weight:700}
+.blank{display:inline-block;min-width:60px;border-bottom:2px solid var(--mut);text-align:center;color:var(--ok)}
+/* chips */
+.pool{border:2px dashed var(--line);border-radius:16px;padding:10px;min-height:64px}
+.pool .hint{font-size:14px;color:var(--mut);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.chip{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;min-height:42px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:12px;background:#ffe08a;color:#1f1c18;font-weight:800;cursor:grab;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.chip.sel{outline:3px solid var(--bl);outline-offset:2px}
+.chip.drg{opacity:.35}
+.chip.ghost{position:fixed;z-index:200;pointer-events:none;opacity:.95;transform:rotate(-3deg)}
+.chip.ok{background:var(--okS);color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.chip.no{background:var(--noS);color:var(--no);box-shadow:inset 0 0 0 2px var(--no)}
+.chip.shown{background:var(--blS);color:var(--bl)}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.bk{border:2px solid var(--line);border-radius:16px;padding:10px;background:var(--bg)}
+.bkh{font-weight:800;margin-bottom:8px}
+.drop{cursor:pointer}
+.drop.hov{border-color:var(--bl);background:var(--blS)}
+.bks.match{grid-template-columns:1fr}
+.bks.match .bk{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);align-items:center;gap:10px;padding:6px 10px}
+.bks.match .bkh{margin:0}
+@media(max-width:520px){.bks.match .bk{grid-template-columns:1fr}}
+/* order */
+.ord{display:grid;gap:12px}
+.ord h4{margin:0 0 6px;font-size:15px;color:var(--mut)}
+.ordl{display:grid;gap:8px;padding:10px;border-radius:16px;border:2px dashed var(--line);min-height:64px;margin:0;list-style:none;counter-reset:o}
+.ordl.ans{border-style:solid;background:var(--bg)}
+.line{min-height:44px;width:100%;text-align:left;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:8px 12px;font-weight:600}
+.ordl.ans .line::before{counter-increment:o;content:counter(o) ". ";font-weight:800;color:var(--orD)}
+.line.ok{border-color:var(--ok);background:var(--okS)}.line.no{border-color:var(--no);background:var(--noS)}
+/* dialogue select */
+.dlg{display:grid;gap:8px}
+.dlg p{margin:0;line-height:2.1}
+.dlg b{display:inline-block;min-width:52px;color:var(--orD)}
+/* write */
+.task{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.goal{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center;font-weight:800}
+.goal button{min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:4px 14px;font-weight:800}
+.goal button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.wgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+textarea.w{width:100%;min-height:280px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);font-size:16px;line-height:1.6;resize:vertical}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cl li{display:grid;grid-template-columns:28px 1fr;gap:6px;align-items:start;font-size:15px}
+.cl li i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);font-weight:800;font-size:13px}
+.cl li.done i{background:var(--ok);color:#fff}
+.cl li.done{color:var(--ok);font-weight:700}
+.model{background:var(--blS);border-radius:14px;padding:12px 16px;margin-top:12px}
+.model p{margin:4px 0}
+.selfc{margin-top:10px;font-size:15px}
+.selfc label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.selfc input{flex:none;width:24px;height:24px;accent-color:var(--ok)}
+@media(max-width:760px){.wgrid{grid-template-columns:1fr}}
+</style>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const norm=s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:"„“”()]/g,' ').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const attr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const tip=(t,w)=>`<span class="tip" tabindex="0" data-tip="${attr(t)}">${w}</span>`;
+const qm=t=>`<span class="tip qm" tabindex="0" data-tip="${attr(t)}" aria-label="Tipp">?</span>`;
+const KEY='eng66-unit2-v1';
+const S={scores:{},topic:'f',filters:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const LV={1:['●○○','Basis','AFB I'],2:['●●○','Aufbau','AFB II'],3:['●●●','Profi','AFB III']};
+const MAX={};
+
+/* ================= EXERCISE DATA ================= */
+const EX=[
+/* ---------- TEIL 1 VOKABELN ---------- */
+{id:'1.1',part:'v',area:'voc',lv:1,min:3,type:'buckets',match:true,kind:'Zuordnen (ziehen)',title:'Englisch – Deutsch',
+ instr:'Ziehe die deutsche Bedeutung zum passenden englischen Wort.',
+ help:'Fang mit den Wörtern an, die du ganz sicher kennst. Die schwierigen bleiben dann übrig.',
+ buckets:[['spotlight','das Rampenlicht'],['to breathe','atmen'],['shoulder','die Schulter'],['knee','das Knie'],['to shrug','mit den Achseln zucken'],['suitable','passend, geeignet'],['costume','das Kostüm'],['thief','der Dieb'],['confident','selbstbewusst'],['to wear','tragen, anhaben']].map(([n,i])=>({n,i:[i]}))},
+{id:'1.2',part:'v',area:'voc',lv:1,min:3,type:'buckets',kind:'Sortieren (ziehen)',title:'Wortfelder',
+ instr:'Sortiere die Wörter in die richtige Gruppe.',
+ help:'<b>Körper:</b> der Hals, der Zeh, der Finger, der Mund<br><b>Kleidung:</b> der Rock, der Gürtel, die Handschuhe, der Pullover<br><b>Theater & Medien:</b> die Leinwand, das Theaterstück, das Drehbuch, der Sänger<br><b>Körpersprache:</b> nicken, winken, klatschen, zwinkern',
+ buckets:[{n:'Körper',i:['neck','toe','finger','mouth']},{n:'Kleidung',i:['skirt','belt','gloves','sweater']},{n:'Theater & Medien',i:['screen','play','script','singer']},{n:'Körpersprache',i:['nod','wave','clap','wink']}]},
+{id:'1.3',part:'v',area:'voc',lv:2,min:4,type:'gap',kind:'Eintippen',title:'Wörter im Satz',
+ instr:'Schreibe das fehlende Wort. Der erste Buchstabe ist schon da. Beim <span class="tip qm" tabindex="0" data-tip="Hier steht das deutsche Wort.">?</span> findest du das deutsche Wort.',
+ items:[
+  {t:'The new cinema has five big ___.',a:['screens'],f:'s',tip:'Leinwände'},
+  {t:'Please speak ___. I can\'t understand you.',a:['clearly'],f:'c',tip:'deutlich'},
+  {t:'Red clothes don\'t ___ me. Yellow is better.',a:['suit'],f:'s',tip:'stehen (Kleidung)'},
+  {t:'These shoes don\'t ___. They\'re too small.',a:['fit'],f:'f',tip:'passen (Größe)'},
+  {t:'Your ___ is between your head and your shoulders.',a:['neck'],f:'n',tip:'der Hals'},
+  {t:'I didn\'t know the answer, so I ___.',a:['shrugged'],f:'s',tip:'mit den Achseln zucken – Vergangenheit!'},
+  {t:'Don\'t be embarrassed if you make a ___.',a:['mistake'],f:'m',tip:'der Fehler'},
+  {t:'This shirt is too big. I need a different ___.',a:['size'],f:'s',tip:'die Größe'},
+  {t:'The ___ wants to find the thief.',a:['detective'],f:'d',tip:'der Detektiv'},
+  {t:'Remember to ___ slowly before you start.',a:['breathe'],f:'b',tip:'atmen'}]},
+{id:'1.4',part:'v',area:'voc',lv:3,min:3,type:'gap',kind:'Eintippen',title:'Englische Erklärungen',
+ instr:'Lies die Erklärung auf Englisch. Welches Wort ist gemeint? Schreibe es auf.',
+ help:'Alle Wörter kommen aus Unit 2: Körpersprache, Theater, Kleidung, Präsentation.',
+ items:[
+  {t:'to move your shoulders to show that you don\'t know the answer → ___',a:['shrug','to shrug']},
+  {t:'to close one eye and open it again quickly → ___',a:['wink','to wink']},
+  {t:'a person who plays a role in a film or a play → ___',a:['actor','an actor']},
+  {t:'the special clothes you wear in a school play → ___',a:['costume','a costume','costumes']},
+  {t:'you wear them on your hands when it is cold → ___',a:['gloves']},
+  {t:'the opposite of “loudly” → ___',a:['quietly']},
+  {t:'the opposite of “to start” → ___',a:['to finish','finish','to end','end']}]},
+
+/* ---------- TEIL 2A ADJEKTIV / ADVERB ---------- */
+{id:'2.1',part:'g',sub:'A',area:'adj',lv:1,min:2,type:'mc',kind:'Auswählen',title:'Regel-Check: Adjektiv oder Adverb?',
+ instr:'Was weißt du über die Regel? Klicke die richtige Antwort an.',
+ qs:[
+  {q:'Ein Adjektiv beschreibt …',o:['*eine Person, ein Tier oder eine Sache.','wie jemand etwas tut.','wann etwas passiert.']},
+  {q:'Ein Adverb der Art und Weise beschreibt …',o:['*wie jemand etwas tut.','wie eine Sache aussieht.','wem etwas gehört.']},
+  {q:'Wie bildest du die meisten Adverbien?',o:['*Adjektiv + -ly','Adjektiv + -er','more + Adjektiv']},
+  {q:'happy → Adverb?',o:['*happily','happyly','happly'],why:'Aus -y wird -i, dann kommt -ly dazu.'},
+  {q:'Das Adverb von good ist …',o:['*well','goodly','better']},
+  {q:'Was passiert mit fast und hard als Adverb?',o:['*Sie bleiben gleich.','Sie bekommen -ly: fastly, hardly.','Sie bekommen -er.']},
+  {q:'Wo stehen Adverbien der Art und Weise meistens?',o:['*am Ende des Satzes','am Anfang des Satzes','vor dem Subjekt']}]},
+{id:'2.2',part:'g',sub:'A',area:'adj',lv:1,min:2,type:'buckets',kind:'Sortieren (ziehen)',title:'Adjektiv oder Adverb?',
+ instr:'Ziehe jedes Wort in die richtige Gruppe.',
+ help:'Adverbien enden meistens auf <b>-ly</b>. Aber Achtung: <b>well</b> ist auch ein Adverb!',
+ buckets:[{n:'Adjektiv',i:['nervous','exciting','crazy','old','interesting','cloudy']},{n:'Adverb',i:['clearly','well','easily','carefully','quietly','slowly']}]},
+{id:'2.3',part:'g',sub:'A',area:'adj',lv:2,min:2,type:'gap',kind:'Eintippen',title:'Adverbien bilden',
+ instr:'Bilde das Adverb. Achte auf die Schreibweise!',
+ help:'<table><tr><td>slow</td><td>→ slowly</td><td>(+ ly)</td></tr><tr><td>happy</td><td>→ happily</td><td>(y → i + ly)</td></tr><tr><td>terrible</td><td>→ terribly</td><td>(le → ly)</td></tr><tr><td>good</td><td>→ well</td><td>(unregelmäßig)</td></tr><tr><td>fast / hard</td><td>→ fast / hard</td><td>(bleiben gleich)</td></tr></table>',
+ items:[['careful','carefully'],['quiet','quietly'],['easy','easily'],['terrible','terribly'],['excited','excitedly'],['good','well'],['fast','fast'],['hard','hard'],['loud','loudly'],['angry','angrily']].map(([b,a])=>({t:b+' → ___',a:[a]}))},
+{id:'2.4',part:'g',sub:'A',area:'adj',lv:2,min:3,type:'mc',inline:true,kind:'Auswählen',title:'Welche Form passt?',
+ instr:'Wähle das Adjektiv oder das Adverb.',
+ help:'<b>Wie ist etwas / jemand?</b> → Adjektiv. Oft nach <i>is, are, was</i> oder vor einem Nomen: <i>a <b>good</b> singer</i>, <i>The test was <b>easy</b>.</i><br><b>Wie tut jemand etwas?</b> → Adverb. Es beschreibt das Verb: <i>She sings <b>well</b>.</i>',
+ qs:[
+  {q:'Nisha is a ___ dancer.',o:['*good','well']},
+  {q:'She dances ___.',o:['*beautifully','beautiful']},
+  {q:'The music is very ___.',o:['*loud','loudly'],why:'Nach „is“ steht das Adjektiv.'},
+  {q:'The students talk ___ in the playground.',o:['*loudly','loud']},
+  {q:'Joshua runs very ___.',o:['*fast','fastly']},
+  {q:'Be ___! The floor is wet.',o:['*careful','carefully'],why:'„Be“ ist eine Form von „sein“ – also Adjektiv.'},
+  {q:'Please open the window ___.',o:['*carefully','careful']},
+  {q:'The test was ___. I finished it ___.',o:['*easy – quickly','easily – quick','easy – quick']}]},
+{id:'2.5',part:'g',sub:'A',area:'adj',lv:3,min:3,type:'gap',kind:'Fehler finden',title:'Fehlerdetektiv',
+ instr:'In jedem Satz steckt genau ein Fehler. Finde ihn und schreibe das richtige Wort.',
+ help:'Suche zuerst das Verb. Beschreibt das Wort, <i>wie</i> jemand etwas tut? Dann brauchst du ein Adverb. Steht es nach <i>is / was</i>? Dann brauchst du ein Adjektiv.',
+ items:[
+  {t:'Maria speaks very clear in her presentation. → ___',a:['clearly'],tip:'Wie spricht Maria?'},
+  {t:'Dua Lipa sings really good. → ___',a:['well'],tip:'Unregelmäßiges Adverb!'},
+  {t:'Joshua worked very hardly for the test. → ___',a:['hard'],tip:'Dieses Adverb verändert sich nicht.'},
+  {t:'The film was really excitingly. → ___',a:['exciting'],tip:'Nach „was“ …'},
+  {t:'Nisha waited nervous for her turn. → ___',a:['nervously'],tip:'Wie wartete Nisha?'},
+  {t:'Please listen careful when someone asks a question. → ___',a:['carefully']}]},
+
+/* ---------- TEIL 2B STEIGERUNG ---------- */
+{id:'2.6',part:'g',sub:'B',area:'comp',lv:1,min:2,type:'select',kind:'Auswählen',title:'Regel-Check: Steigerung',
+ instr:'Vervollständige die Regeln. Wähle in jedem Feld die richtige Antwort.',
+ lines:[
+  'Bei <b>einsilbigen</b> Adjektiven (small, warm) hängst du für den Komparativ [*-er|-est|more] an. Für den Superlativ benutzt du [*the …-est|…-er|the more].',
+  'Bei <b>zweisilbigen</b> Adjektiven auf <b>-y</b> wird das y zu [*i|ie|e]. Also: happy → [*happier|happyer|more happy] → [*the happiest|the happyest|the most happy].',
+  'Bei Adjektiven mit <b>zwei oder mehr Silben</b> (famous, beautiful) stellst du [*more|-er|most] vor das Adjektiv. Im Superlativ steht [*the most|most|the more] davor.',
+  'Unregelmäßig: good → [*better|gooder|more good] → [*the best|the goodest|the better]. bad → [*worse|badder|worst] → [*the worst|the baddest|the worse].',
+  'Achtung Schreibweise: big → [*bigger|biger|more big], nice → [*nicer|niceer|more nice].',
+  'Wenn du zwei Dinge in einem Satz vergleichst, benutzt du [*than|then|as] (= als).']},
+{id:'2.7',part:'g',sub:'B',area:'comp',lv:1,min:2,type:'buckets',kind:'Sortieren (ziehen)',title:'Welche Regel gilt?',
+ instr:'Wie wird das Adjektiv gesteigert? Ziehe es in die richtige Gruppe.',
+ help:'Zähle die Silben: cold (1) · hap-py (2, endet auf -y) · fa-mous (2) · beau-ti-ful (3)',
+ buckets:[{n:'+ er / + est',i:['cold','tall','big','nice']},{n:'y → i + er / est',i:['happy','easy','funny','crazy']},{n:'more / the most',i:['famous','beautiful','comfortable','interesting']},{n:'unregelmäßig',i:['good','bad']}]},
+{id:'2.8',part:'g',sub:'B',area:'comp',lv:2,min:3,type:'forms',kind:'Eintippen',title:'Die Formen-Tabelle',
+ instr:'Schreibe den Komparativ und den Superlativ. Den Superlativ schreibst du mit <b>the</b>.',
+ help:'<table><tr><th>Grundform</th><th>Komparativ</th><th>Superlativ</th></tr><tr><td>small</td><td>smaller</td><td>the smallest</td></tr><tr><td>hot</td><td>hotter</td><td>the hottest</td></tr><tr><td>easy</td><td>easier</td><td>the easiest</td></tr><tr><td>famous</td><td>more famous</td><td>the most famous</td></tr><tr><td>good / bad</td><td>better / worse</td><td>the best / the worst</td></tr></table>',
+ rows:[['small','smaller','smallest'],['hot','hotter','hottest'],['happy','happier','happiest'],['expensive','more expensive','most expensive'],['good','better','best'],['bad','worse','worst'],['nice','nicer','nicest'],['colourful','more colourful','most colourful']]},
+{id:'2.9',part:'g',sub:'B',area:'comp',lv:2,min:4,type:'gap',kind:'Eintippen',title:'Komparativ oder Superlativ?',
+ instr:'Setze das Adjektiv in der richtigen Form ein.',
+ help:'Steht im Satz <b>than</b>? → Komparativ (taller than, more important than).<br>Steht <b>the</b> davor oder geht es um „am …-sten“? → Superlativ (the longest, the worst).',
+ items:[
+  {t:'Tom is ___ (tall) than Lilly.',a:['taller']},
+  {t:'The ___ (long) scarf in the world is 4,565 metres long.',a:['longest'],strip:1},
+  {t:'This jacket is ___ (comfortable) than the red one.',a:['more comfortable']},
+  {t:'Monday was terrible. It was the ___ (bad) day of my week.',a:['worst'],strip:1},
+  {t:'I think the black scarves look ___ (good) than the grey ones.',a:['better']},
+  {t:'Being kind is ___ (important) than wearing expensive clothes.',a:['more important']},
+  {t:'Today it is ___ (hot) than yesterday.',a:['hotter']},
+  {t:'Mel is the ___ (funny) girl in our class.',a:['funniest'],strip:1}]},
+{id:'2.10',part:'g',sub:'B',area:'comp',lv:3,min:3,type:'write',kind:'Schreiben',title:'Vergleiche die Kleidung',
+ instr:'Schreibe mindestens <b>drei Sätze</b> über die Kleidung: zwei Sätze mit Komparativ und <i>than</i>, einen Satz mit Superlativ.',
+ task:'<b>Im Laden:</b> jacket £98 (warm) · sweater £39 (comfortable) · shoes £65 (new) · shirt £19.90 (colourful)<br><span style="color:var(--mut);font-size:15px">Beispiel: <i>The shoes are cheaper than the jacket.</i></span>',
+ help:'<b>Satzbausteine:</b> … is more expensive than … · … is cheaper than … · … is the most expensive … · … is the cheapest … · I think … is nicer / more comfortable than …',
+ rows:5,checks:[{l:'mindestens 3 Sätze',f:'sent',n:3},{l:'2 Vergleiche mit Komparativ + than',f:'comp',n:2},{l:'1 Superlativ mit the',f:'sup',n:1}],
+ model:'<p>The jacket is more expensive than the sweater.</p><p>The shirt is cheaper than the shoes.</p><p>The jacket is the most expensive thing in the shop.</p><p>The shirt is the cheapest, but I think it is the most colourful.</p>',
+ self:['Stimmen meine Vergleiche mit den Preisen?','Habe ich „than“ und nicht „then“ geschrieben?']},
+
+/* ---------- TEIL 2C POSSESSIVPRONOMEN ---------- */
+{id:'2.11',part:'g',sub:'C',area:'poss',lv:1,min:2,type:'mc',kind:'Auswählen',title:'Regel-Check: Possessivpronomen',
+ instr:'Klicke die richtige Antwort an.',
+ qs:[
+  {q:'Possessivbegleiter (my, your, her …) stehen …',o:['*vor einem Nomen: my shirt','allein, ohne Nomen','immer am Satzende']},
+  {q:'Possessivpronomen (mine, yours, hers …) benutzt du, wenn …',o:['*kein Nomen folgt.','ein Nomen folgt.','du eine Frage stellst.']},
+  {q:'Welcher Satz ist richtig?',o:['*It\'s mine.','It\'s my.','It\'s mine jacket.']},
+  {q:'Bei welchem Wort sind Begleiter und Pronomen gleich?',o:['*his','her','our']}]},
+{id:'2.12',part:'g',sub:'C',area:'poss',lv:1,min:1,type:'buckets',match:true,kind:'Zuordnen (ziehen)',title:'Begleiter und Pronomen',
+ instr:'Ziehe das passende Possessivpronomen zum Begleiter.',
+ buckets:[['my shirt','mine'],['your jacket','yours'],['his sweater','his'],['her scarf','hers'],['our shoes','ours'],['their dresses','theirs']].map(([n,i])=>({n,i:[i]}))},
+{id:'2.13',part:'g',sub:'C',area:'poss',lv:2,min:2,type:'mc',inline:true,kind:'Auswählen',title:'my oder mine?',
+ instr:'Wähle den Begleiter oder das Pronomen.',
+ help:'Kommt danach ein <b>Nomen</b>? → my, your, her, our, their<br>Kommt <b>kein Nomen</b>? → mine, yours, hers, ours, theirs',
+ qs:[
+  {q:'Is this ___ pen?',o:['*your','yours']},
+  {q:'No, it isn\'t ___.',o:['*mine','my']},
+  {q:'Nisha\'s hat is colourful. ___ is the most unusual one.',o:['*Hers','Her']},
+  {q:'Are these the children\'s costumes? – Yes, they are ___.',o:['*theirs','their']},
+  {q:'We can\'t find ___ tablets.',o:['*our','ours']},
+  {q:'Our tablets are broken. Can we use ___, please?',o:['*yours','your']},
+  {q:'This isn\'t my scarf. ___ is black.',o:['*Mine','My']}]},
+{id:'2.14',part:'g',sub:'C',area:'poss',lv:3,min:3,type:'gap',kind:'Umschreiben',title:'Sätze umbauen',
+ instr:'Schreibe den Satz so um, dass am Ende ein Possessivpronomen steht.<br><span style="color:var(--mut)">Beispiel: This is your coat. → <i>This coat is yours.</i></span>',
+ help:'Das Nomen wandert nach vorne: <i>This is <b>my</b> scarf.</i> → <i>This <b>scarf</b> is <b>mine</b>.</i>',
+ long:true,
+ items:[
+  {t:'This is my scarf.',a:['This scarf is mine.']},
+  {t:'Are these your shoes?',a:['Are these shoes yours?']},
+  {t:'That is her jacket.',a:['That jacket is hers.']},
+  {t:'These are our costumes.',a:['These costumes are ours.']},
+  {t:'Is this his hat?',a:['Is this hat his?']},
+  {t:'Those are their trousers.',a:['Those trousers are theirs.']}]}
+];
+
+/* ---------- TEIL 3 DIALOG (topic-dependent) ---------- */
+const DIA={
+ f:[
+ {id:'3.1f',part:'d',area:'dia',lv:1,afb:'AFB I–II',min:3,type:'select',kind:'Auswählen',title:'Lückendialog: More than clothes',
+  instr:'Sam ist neu in der Klasse. Mia und Leo wollen ihm helfen. Wähle das passende Wort.',
+  help:'<b>than</b> im Satz → Komparativ (more important, better). <b>the</b> … thing → Superlativ (the most important).<br>Kein Nomen danach → mine, yours.',
+  dlg:true,lines:[
+  'Mia: Did you see that? Ben laughed at Sam\'s old jacket.',
+  'Leo: Yes, that was really [*mean|kind].',
+  'Mia: I think being kind is [*more important|the most important] than wearing new clothes.',
+  'Leo: You\'re right. A friendly word is [*better|the best] than a mean joke.',
+  'Mia: For me, respect is [*the most important|more important] thing in a friendship.',
+  'Leo: Let\'s [*invite|laugh at] Sam to our table at lunch.',
+  'Mia: Good idea! Sam, would you like to sit with us?',
+  'Sam: Oh, thank you! That\'s really [*kind|mean] of you.',
+  'Leo: You\'re welcome. Is this pen [*yours|your]? It was on the floor.',
+  'Sam: Yes, it\'s [*mine|my]. Thanks!']},
+ {id:'3.2f',part:'d',area:'dia',lv:2,min:3,type:'order',kind:'Reihenfolge',title:'Dialog-Puzzle',
+  instr:'Bringe den Dialog in die richtige Reihenfolge. Tippe die Zeilen nacheinander an. Tippst du eine Zeile unten an, geht sie zurück.',
+  help:'Achte auf Antworten wie <i>„You\'re right“</i> oder <i>„Great idea!“</i> – sie reagieren immer auf die Zeile davor.',
+  lines:['Mia: Look, some students are laughing at Sam\'s jacket.','Leo: Oh no! That isn\'t kind at all.','Mia: Clothes aren\'t the most important thing.','Leo: You\'re right. Being friendly is more important than cool clothes.','Mia: Let\'s ask Sam to play football with us.','Leo: Great idea! Sam, do you want to join us?']},
+ {id:'3.3f',part:'d',area:'dia',lv:3,min:8,type:'write',dialog:true,kind:'Schreiben',title:'Dein eigener Dialog: Was macht einen guten Freund aus?',
+  instr:'Schreibe einen eigenen Dialog. Schreibe jede Zeile so: <b>Name: Text</b>. Wähle dein Ziel.',
+  task:'<b>Situation:</b> In der Pause lachen einige Kinder über Sams alte Jacke. Zwei oder drei Freunde hören das. Sie sprechen darüber, was in einer Freundschaft wichtiger ist als Kleidung, und laden Sam ein.',
+  help:'<b>Vergleichen:</b> … is more important than … · … is better / kinder than …<br><b>Das Wichtigste:</b> The most important thing is … · For me, the best friend is someone who …<br><b>Einladen:</b> Let\'s invite … · Do you want to join us? · Everyone is welcome.<br><b>Reagieren:</b> That\'s not kind. · You\'re right. · Good idea! · I see your point.',
+  ph:'Mia: Look! Some students …\nLeo: Oh no, …\n',
+  model:'<p><b>Mia:</b> Did you hear that? Some kids laughed at Sam\'s old jacket.</p><p><b>Leo:</b> Yes. That was really mean. Clothes aren\'t the most important thing.</p><p><b>Ben:</b> But new clothes look cooler than old clothes!</p><p><b>Mia:</b> Maybe. But a kind friend is better than an expensive jacket.</p><p><b>Leo:</b> For me, respect is the most important thing in a friendship. A good friend listens carefully.</p><p><b>Ben:</b> Hmm, you\'re right. My joke wasn\'t nice.</p><p><b>Mia:</b> Let\'s invite Sam to play football with us. Sam, do you want to join us?</p><p><b>Sam:</b> Really? Thank you! That\'s the kindest thing anyone said to me today.</p><p><b>Leo:</b> You\'re welcome. Oh, is this pencil case yours?</p><p><b>Sam:</b> Yes, it\'s mine. Thanks!</p>',
+  self:['Mein Dialog ist freundlich und respektvoll.','Mein Dialog hat ein klares Ende.','Ich habe meinen Dialog laut gelesen (allein oder mit Partner).']}
+ ],
+ k:[
+ {id:'3.1k',part:'d',area:'dia',lv:1,afb:'AFB I–II',min:3,type:'select',kind:'Auswählen',title:'Lückendialog: Im Kostümraum',
+  instr:'Emma und Finn suchen Kostüme für das Schultheaterstück. Wähle das passende Wort.',
+  help:'<b>than</b> → Komparativ. <b>the</b> … → Superlativ.<br><b>It suits you</b> = Es steht dir. <b>It goes well with</b> = Es passt gut zu.<br>Kein Nomen danach → mine, yours.',
+  dlg:true,lines:[
+  'Emma: Look at all these clothes! What about this black coat for you, Finn?',
+  'Finn: Hmm, it\'s too small. I need a [*bigger|biggest] one.',
+  'Emma: What about the green one? It\'s [*more colourful|colourfuller] than the black one.',
+  'Finn: I like it! And it\'s the [*most comfortable|more comfortable] coat here.',
+  'Emma: It [*suits|wears] you!',
+  'Finn: Thanks! Is this scarf [*yours|your]?',
+  'Emma: Yes, it\'s [*mine|my]. My grandma made it.',
+  'Finn: It goes [*well|good] with your dress.',
+  'Emma: Thank you! Look, these are the [*nicest|nicer] shoes in the room.',
+  'Finn: But they\'re [*worse|badder] than the red ones. They\'re too big!']},
+ {id:'3.2k',part:'d',area:'dia',lv:2,min:3,type:'order',kind:'Reihenfolge',title:'Dialog-Puzzle',
+  instr:'Bringe den Dialog in die richtige Reihenfolge. Tippe die Zeilen nacheinander an. Tippst du eine Zeile unten an, geht sie zurück.',
+  help:'Ein Dialog über Kleidung beginnt oft mit einem Kompliment. Dann kommt <i>Thank you!</i> Danach folgen Fragen und Antworten.',
+  lines:['Finn: Hi Emma! I really like your new sweater.','Emma: Thank you! It\'s my favourite sweater.','Finn: Where did you get it?','Emma: My mum bought it in town. It was cheaper than my old one.','Finn: It suits you. It goes well with your boots.','Emma: Thanks! Your boots are nice, too. Are they new?']},
+ {id:'3.3k',part:'d',area:'dia',lv:3,min:8,type:'write',dialog:true,kind:'Schreiben',title:'Dein eigener Dialog: Kleidung aussuchen',
+  instr:'Schreibe einen eigenen Dialog. Schreibe jede Zeile so: <b>Name: Text</b>. Wähle dein Ziel.',
+  task:'<b>Situation:</b> Zwei oder drei Freunde suchen im Kostümraum der Schule (oder in einem Laden) Kleidung aus. Sie vergleichen Kleidungsstücke, machen Komplimente und entscheiden sich am Ende.',
+  help:'<b>Komplimente:</b> I (really) like your … · It suits you. · It goes well with your … · Where did you get …?<br><b>Vergleichen:</b> … is nicer / bigger / more comfortable than … · … is the most beautiful … in the room.<br><b>Entscheiden:</b> I\'ll take it. · What else do you need?<br><b>Wem gehört es?</b> Is this … yours? – Yes, it\'s mine. / No, it\'s hers.',
+  ph:'Emma: Look at all these clothes!\nFinn: …\n',
+  model:'<p><b>Emma:</b> Look at all these costumes! We need clothes for the school play.</p><p><b>Finn:</b> What about this black coat for me?</p><p><b>Emma:</b> Hmm, it\'s too small. The brown one is bigger than the black one.</p><p><b>Finn:</b> You\'re right, and it\'s more comfortable. I\'ll take it. What do you need?</p><p><b>Emma:</b> A dress. I think the green dress is nicer than the red one.</p><p><b>Finn:</b> It suits you! And it goes well with your yellow scarf.</p><p><b>Emma:</b> Thank you! Is this hat yours?</p><p><b>Finn:</b> No, it isn\'t mine. It\'s Lena\'s. But look – this is the most unusual hat in the room!</p><p><b>Emma:</b> I love it! Let\'s go and show the others quickly.</p>',
+  self:['Mein Dialog hat Komplimente.','Mein Dialog hat ein klares Ende (eine Entscheidung).','Ich habe meinen Dialog laut gelesen (allein oder mit Partner).']}
+ ]};
+
+/* ================= COUNTERS FOR WRITING ================= */
+const NOTADV=['friendly','only','family','lovely','ugly','silly','early','july','italy','lonely','holy','reply','fly','apply','jelly','belly'];
+const CNT={
+ sent:t=>(t.match(/[a-z][^.!?\n]*[.!?]/gi)||[]).filter(s=>s.trim().split(/\s+/).length>=3).length,
+ comp:t=>(t.match(/\b([a-z]+er|more\s+[a-z]+|less\s+[a-z]+|better|worse)\s+than\b/gi)||[]).length,
+ sup:t=>(t.match(/\bthe\s+(most\s+[a-z]+|[a-z]{2,}est|best|worst)\b/gi)||[]).length,
+ adv:t=>(t.match(/\b([a-z]{3,}ly|well)\b/gi)||[]).filter(w=>!NOTADV.includes(w.toLowerCase())).length,
+ pos:t=>(t.match(/\b(mine|yours|hers|ours|theirs)\b/gi)||[]).length,
+ lines:t=>t.split('\n').filter(l=>/^\s*[A-ZÄÖÜa-zäöü]+\s*:\s*\S/.test(l)).length,
+ spk:t=>new Set(t.split('\n').map(l=>(l.match(/^\s*([A-ZÄÖÜa-zäöü]+)\s*:\s*\S/)||[])[1]).filter(Boolean).map(s=>s.toLowerCase())).size
+};
+const DGOALS={
+ 2:[{l:'mindestens 6 Zeilen (Name: Text)',f:'lines',n:6},{l:'2 Sprecher',f:'spk',n:2},{l:'1 Vergleich mit Komparativ + than',f:'comp',n:1},{l:'1 Superlativ mit the',f:'sup',n:1}],
+ 3:[{l:'mindestens 8 Zeilen (Name: Text)',f:'lines',n:8},{l:'3 Sprecher',f:'spk',n:3},{l:'2 Vergleiche mit Komparativ + than',f:'comp',n:2},{l:'1 Superlativ mit the',f:'sup',n:1},{l:'1 Adverb (z. B. carefully, well)',f:'adv',n:1},{l:'1 Possessivpronomen (mine, yours …)',f:'pos',n:1}]
+};
+
+/* ================= RENDERERS ================= */
+const ansInput=(a,o={})=>{const w=Math.max(...a.map(x=>x.length),4)+3;return `<input class="ans" data-a="${attr(JSON.stringify(a))}"${o.strip?' data-strip="1"':''} style="width:${o.long?'100%':w+'ch'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Antwort">`};
+function checkAns(body){let p=0;const els=$$('.ans',body);els.forEach(el=>{const A=JSON.parse(el.dataset.a);const f=x=>{let n=norm(x);return el.dataset.strip?n.replace(/^the /,''):n};const v=f(el.value);const ok=v!==''&&A.some(x=>f(x)===v);el.classList.remove('shown');el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);if(ok)p++});return[p,els.length]}
+function solveAns(body){$$('.ans',body).forEach(el=>{if(el.classList.contains('ok'))return;const A=JSON.parse(el.dataset.a);if(el.tagName==='SELECT'){el.value=A[0]}else el.value=A[0];el.classList.remove('no');el.classList.add('shown')})}
+const clearMark=e=>{if(e.target.classList.contains('ans'))e.target.classList.remove('ok','no','shown')};
+
+const R={
+ gap(ex,b){
+  b.innerHTML=`<ol class="items">${ex.items.map(it=>{
+   let A=it.a;if(it.f)A=[...A,...A.map(x=>x.slice(1))];
+   if(ex.long)return `<li>${it.t}<br>${ansInput(it.a,{long:1})}</li>`;
+   const [pre,post]=it.t.split('___');
+   return `<li>${pre}${it.f?`<span class="first">${it.f}</span>`:''}${ansInput(A,{strip:it.strip})}${post||''}${it.tip?qm(it.tip):''}</li>`}).join('')}</ol>`;
+  b.addEventListener('input',clearMark);
+  return{max:ex.items.length,check:()=>checkAns(b),solve:()=>solveAns(b)}},
+ forms(ex,b){
+  b.innerHTML=`<table class="forms"><thead><tr><th>Grundform</th><th>Komparativ</th><th>Superlativ (mit the)</th></tr></thead><tbody>${ex.rows.map(([g,c,s])=>`<tr><td>${g}</td><td>${ansInput([c])}</td><td>${ansInput(['the '+s],{strip:1})}</td></tr>`).join('')}</tbody></table>`;
+  $$('input',b).forEach(i=>i.style.width='100%');
+  b.addEventListener('input',clearMark);
+  return{max:ex.rows.length*2,check:()=>checkAns(b),solve:()=>solveAns(b)}},
+ select(ex,b){
+  const sel=s=>{const o=s.split('|');const c=o.find(x=>x[0]==='*').slice(1);const opts=shuffle(o.map(x=>x.replace(/^\*/,'')));return `<select class="ans" data-a="${attr(JSON.stringify([c]))}" aria-label="Auswahl"><option value="">…</option>${opts.map(x=>`<option>${x}</option>`).join('')}</select>`};
+  const html=ex.lines.map(l=>{let t=l.replace(/\[([^\]]+)\]/g,(m,s)=>sel(s));if(ex.dlg)t=t.replace(/^([A-Za-z]+):/,'<b>$1:</b>');return `<p>${t}</p>`}).join('');
+  b.innerHTML=`<div class="dlg">${html}</div>`;
+  b.addEventListener('change',clearMark);
+  return{max:$$('.ans',b).length,check:()=>checkAns(b),solve:()=>solveAns(b)}},
+ mc(ex,b,card,done){
+  let p=0,n=0;
+  b.innerHTML=`<div class="qs">${ex.qs.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q.q.replace('___','<span class="blank">___</span>')}</p><div class="opts">${shuffle(q.o).map(o=>`<button type="button" class="opt" data-c="${o[0]==='*'?1:0}">${o.replace(/^\*/,'')}</button>`).join('')}</div><p class="msg" aria-live="polite"></p></div>`).join('')}</div>`;
+  b.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;const q=o.closest('.q');if(q.dataset.done)return;const qd=ex.qs[+q.dataset.i];const m=$('.msg',q);
+   if(o.dataset.c==='1'){o.classList.add('ok');q.dataset.done=1;if(!q.dataset.tried)p++;n++;m.style.color='var(--ok)';m.textContent='Richtig!'+(qd.why?' '+qd.why:'');const bl=$('.blank',q);if(bl)bl.textContent=o.textContent;$$('.opt',q).forEach(x=>x.disabled=true);if(n===ex.qs.length)done([p,ex.qs.length])}
+   else{o.classList.add('no');o.disabled=true;q.dataset.tried=1;m.style.color='var(--no)';m.textContent='Nicht ganz – versuch es nochmal.'+(qd.why?'':'')}});
+  return{max:ex.qs.length,auto:true}},
+ buckets(ex,b){
+  const chips=shuffle(ex.buckets.flatMap((k,i)=>k.i.map(w=>({w,i}))));
+  b.innerHTML=`<div class="pool drop"><p class="hint">Ziehe die Kärtchen – oder tippe erst ein Kärtchen und dann das Feld an.</p><div class="chips">${chips.map(c=>`<span class="chip" data-b="${c.i}" tabindex="0" role="button">${c.w}</span>`).join('')}</div></div>
+  <div class="bks${ex.match?' match':''}">${ex.buckets.map((k,i)=>`<div class="bk drop" data-i="${i}"${ex.match?' data-cap="1"':''}><div class="bkh">${k.n}</div><div class="chips"></div></div>`).join('')}</div>`;
+  return{max:chips.length,check(){let p=0;$$('.chip',b).forEach(c=>{const bk=c.closest('.bk');const ok=bk&&bk.dataset.i===c.dataset.b;c.classList.remove('shown');c.classList.toggle('ok',!!ok);c.classList.toggle('no',!ok);if(ok)p++});return[p,chips.length]},
+   solve(){$$('.chip',b).forEach(c=>{if(c.classList.contains('ok'))return;$(`.bk[data-i="${c.dataset.b}"] .chips`,b).append(c);c.classList.remove('no');c.classList.add('shown')})}}},
+ order(ex,b){
+  const L=ex.lines.map((t,k)=>({t,k}));let pool=shuffle(L);while(L.length>2&&pool.every((x,i)=>x.k===i))pool=shuffle(L);
+  const fmt=t=>t.replace(/^([A-Za-z]+):/,'<b>$1:</b>');
+  b.innerHTML=`<div class="ord"><div><h4>Zeilen zum Antippen</h4><ul class="ordl src">${pool.map(x=>`<li><button type="button" class="line" data-k="${x.k}">${fmt(x.t)}</button></li>`).join('')}</ul></div><div><h4>Dein Dialog</h4><ol class="ordl ans"></ol></div></div>`;
+  const src=$('.src',b),ans=$('.ans',b);
+  b.addEventListener('click',e=>{const l=e.target.closest('.line');if(!l)return;const li=l.parentElement;l.classList.remove('ok','no');(li.parentElement===src?ans:src).append(li)});
+  return{max:L.length,check(){const ls=$$('.line',ans);if(src.children.length)return null;let p=0;ls.forEach((l,i)=>{const ok=+l.dataset.k===i;l.classList.toggle('ok',ok);l.classList.toggle('no',!ok);if(ok)p++});return[p,L.length]},
+   solve(){L.forEach(x=>{const l=$(`.line[data-k="${x.k}"]`,b);ans.append(l.parentElement);l.classList.remove('no');l.classList.add('ok')})},need:'Lege zuerst alle Zeilen in deinen Dialog.'}},
+ write(ex,b,card){
+  const dkey='eng66-draft-'+ex.id;let draft='';try{draft=localStorage.getItem(dkey)||''}catch(e){}
+  let goal=ex.dialog?(S.goal||3):0;
+  const checks=()=>ex.dialog?DGOALS[goal]:ex.checks;
+  b.innerHTML=`<div class="task">${ex.task}</div>${ex.dialog?`<div class="goal">Mein Ziel: <button type="button" data-g="2">●●○ Aufbau</button><button type="button" data-g="3">●●● Profi</button></div>`:''}
+  <div class="wgrid"><div><textarea class="w" rows="${ex.rows||10}" placeholder="${attr(ex.ph||'')}" aria-label="Dein Text" spellcheck="false" autocorrect="off" autocapitalize="sentences"></textarea><div class="act" style="margin-top:6px"><button type="button" class="btn ghost cp">Text kopieren</button></div></div>
+  <div><b>Checkliste</b> <small style="color:var(--mut)">(wird beim Schreiben automatisch abgehakt)</small><ul class="cl"></ul>${ex.self?`<div class="selfc"><b>Selbst-Check</b>${ex.self.map(s=>`<label><input type="checkbox"> ${s}</label>`).join('')}</div>`:''}</div></div>
+  <div class="model" hidden><b>Beispiel – so könnte es aussehen:</b>${ex.model}</div>`;
+  const ta=$('textarea',b),cl=$('.cl',b);ta.value=draft;
+  const upd=()=>{const t=ta.value;cl.innerHTML=checks().map(c=>{const v=CNT[c.f](t);const ok=v>=c.n;return `<li class="${ok?'done':''}"><i>${ok?'✓':''}</i><span>${c.l} <small>(${Math.min(v,c.n)}/${c.n})</small></span></li>`}).join('');try{localStorage.setItem(dkey,t)}catch(e){}};
+  const setGoal=g=>{goal=g;S.goal=g;save();$$('.goal button',b).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.g===g));upd()};
+  if(ex.dialog){$$('.goal button',b).forEach(x=>x.onclick=()=>setGoal(+x.dataset.g));setGoal(goal)}else upd();
+  ta.addEventListener('input',upd);
+  $('.cp',b).onclick=async e=>{try{await navigator.clipboard.writeText(ta.value);e.target.textContent='Kopiert!'}catch(err){ta.select();e.target.textContent='Markiert – jetzt Strg+C'}setTimeout(()=>e.target.textContent='Text kopieren',2000)};
+  const api={get max(){return checks().length},check(){if(ta.value.trim().length<15)return null;const t=ta.value;const p=checks().filter(c=>CNT[c.f](t)>=c.n).length;return[p,checks().length]},solve(){$('.model',b).hidden=false},need:'Schreibe zuerst deinen Text.',solLabel:'Beispiel zeigen',showSolAlways:true,resetDraft(){try{localStorage.removeItem(dkey)}catch(e){}}};
+  return api}
+};
+
+/* ================= CARD ================= */
+function feedback(fbEl,p,m){const r=p/m;fbEl.className='fb '+(r===1?'good':r>=.6?'mid':'bad');fbEl.textContent=r===1?`Super! Alles richtig: ${p} von ${m}.`:r>=.6?`Gut gemacht! ${p} von ${m} richtig. Verbessere die roten Antworten und prüfe nochmal.`:`${p} von ${m} richtig. Schau in die Hilfekarte und versuche es nochmal.`}
+function record(ex,p,m){MAX[ex.id]=m;const prev=S.scores[ex.id];if(!prev||p>prev.p)S.scores[ex.id]={p,m};else S.scores[ex.id].m=m;save();showPts(ex);updateAll()}
+function showPts(ex){const s=S.scores[ex.id],el=$('#pts-'+CSS.escape(ex.id));if(el&&s)el.textContent=`Bester Versuch: ${s.p}/${s.m}`}
+function card(ex){
+ const a=document.createElement('article');a.className='ex';a.id='ex-'+ex.id.replace('.','-');a.dataset.lv=ex.lv;
+ const L=LV[ex.lv];
+ a.innerHTML=`<div class="meta"><span class="lv l${ex.lv}">${L[0]} ${L[1]}</span><span class="tag">${ex.afb||L[2]}</span><span class="tag">${ex.kind}</span><span class="tag">ca. ${ex.min} min</span><span class="pts" id="pts-${ex.id}"></span></div>
+ <h3><span class="no">${ex.id.replace(/[fk]$/,'')}</span> ${ex.title}</h3><p class="instr">${ex.instr}</p>
+ ${ex.help?`<details class="help"><summary>Hilfekarte aufklappen</summary><div>${ex.help}</div></details>`:''}
+ <div class="body"></div>
+ <div class="act"><button class="btn check" type="button">Prüfen</button><button class="btn ghost sol" type="button" hidden>Lösung zeigen</button><button class="btn ghost again" type="button">Nochmal von vorn</button></div>
+ <p class="fb" role="status" aria-live="polite"></p>`;
+ const fb=$('.fb',a),body=$('.body',a);
+ const api=R[ex.type](ex,body,a,([p,m])=>{feedback(fb,p,m);record(ex,p,m)});
+ MAX[ex.id]=api.max;
+ const chk=$('.check',a),sol=$('.sol',a);
+ if(api.auto){chk.hidden=true}
+ if(api.solLabel)sol.textContent=api.solLabel;
+ if(api.showSolAlways)sol.hidden=false;
+ chk.onclick=()=>{const r=api.check();if(!r){fb.className='fb bad';fb.textContent=api.need||'Bitte bearbeite zuerst die Aufgabe.';return}feedback(fb,r[0],r[1]);record(ex,r[0],r[1]);sol.hidden=false;if(ex.type==='write'){fb.textContent+=' Die Checkliste zeigt, was noch fehlt. Vergleiche danach mit dem Beispiel.'}};
+ sol.onclick=()=>{api.solve();if(ex.type!=='write')fb.textContent+=' Blau = Lösung. Schreib sie dir ab!'};
+ $('.again',a).onclick=()=>{if(api.resetDraft)api.resetDraft();const n=card(ex);a.replaceWith(n);applyFilter()};
+ setTimeout(()=>showPts(ex));
+ return a}
+
+/* ================= DRAG & TAP ================= */
+let sel=null,drag=null,skip=false;
+const desel=()=>{if(sel)sel.classList.remove('sel');sel=null};
+function place(c,d){const box=$('.chips',d)||d;if(box.contains(c)&&!d.dataset.cap)return;if(d.dataset.cap){$$('.chip',box).forEach(x=>{if(x!==c)$('.pool .chips',d.closest('.ex')).append(x)})}box.append(c);c.classList.remove('ok','no','shown')}
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.chip');if(!c||e.button>0)return;drag={c,x:e.clientX,y:e.clientY,m:false}});
+document.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.m&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7){drag.m=true;const r=drag.c.getBoundingClientRect();drag.g=drag.c.cloneNode(true);drag.g.className='chip ghost';drag.g.style.width=r.width+'px';document.body.append(drag.g);drag.c.classList.add('drg');desel()}
+ if(drag.m){e.preventDefault();drag.px=e.clientX;drag.py=e.clientY;drag.g.style.left=e.clientX-24+'px';drag.g.style.top=e.clientY-22+'px';if(!drag.raf)drag.raf=requestAnimationFrame(autoScroll);$$('.drop.hov').forEach(x=>x.classList.remove('hov'));const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.drop');if(t&&t.closest('.ex')===drag.c.closest('.ex'))t.classList.add('hov')}},{passive:false});
+function autoScroll(){if(!drag||!drag.m)return;const y=drag.py,top=($('nav.tabs')?.getBoundingClientRect().bottom||0)+60,bot=innerHeight-80;let v=0;if(y>bot)v=Math.min(22,(y-bot)/3+4);else if(y<top)v=-Math.min(22,(top-y)/3+4);if(v){scrollBy(0,v);$$('.drop.hov').forEach(x=>x.classList.remove('hov'));const t=document.elementFromPoint(drag.px,drag.py)?.closest('.drop');if(t&&t.closest('.ex')===drag.c.closest('.ex'))t.classList.add('hov')}drag.raf=requestAnimationFrame(autoScroll)}
+const endDrag=e=>{if(!drag)return;if(drag.raf)cancelAnimationFrame(drag.raf);const{c,m,g}=drag;drag=null;skip=true;setTimeout(()=>skip=false,0);
+ if(m){g.remove();c.classList.remove('drg');$$('.drop.hov').forEach(x=>x.classList.remove('hov'));if(e.type==='pointerup'){const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.drop');if(t&&t.closest('.ex')===c.closest('.ex'))place(c,t)}}
+ else if(e.type==='pointerup'){if(sel===c)desel();else if(sel&&sel.closest('.ex')===c.closest('.ex')&&c.closest('.bk')){const d=c.closest('.drop');const s=sel;desel();place(s,d)}else{desel();sel=c;c.classList.add('sel')}}};
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+document.addEventListener('click',e=>{if(skip){skip=false;return}if(e.target.closest('.chip'))return;const d=e.target.closest('.drop');if(d&&sel&&d.closest('.ex')===sel.closest('.ex')){place(sel,d);desel()}});
+document.addEventListener('keydown',e=>{const c=e.target.closest?.('.chip');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();desel();sel=c;c.classList.add('sel')}const d=e.target.closest?.('.drop');});
+
+/* tooltips: tap to open (iPad) */
+document.addEventListener('click',e=>{const t=e.target.closest('.tip');$$('.tip.open').forEach(x=>{if(x!==t)x.classList.remove('open')});if(t){e.preventDefault();t.classList.toggle('open');if(t.classList.contains('open')){const r=t.getBoundingClientRect(),w=Math.min(230,innerWidth-24),c=r.left+r.width/2;const sh=Math.max(12-(c-w/2),0)-Math.max(c+w/2-(innerWidth-12),0);t.style.setProperty('--tx',sh+'px')}}});
+/* ================= RENDER PARTS ================= */
+const PARTS={v:{n:'Vokabeln',c:'v',lists:['list-v'],view:'vokabeln',sub:['Englisch – Deutsch zuordnen','Wortfelder sortieren','Wörter im Satz','Englische Erklärungen'],min:13},
+ g:{n:'Grammatik',c:'g',view:'grammatik',sub:['Adjektiv oder Adverb?','Steigerung (Komparativ & Superlativ)','Possessivpronomen'],min:34},
+ d:{n:'Dialog schreiben',c:'d',view:'dialog',sub:['Lückendialog','Dialog-Puzzle','Eigener Dialog (Freundschaft oder Kleidung)'],min:14}};
+EX.forEach(ex=>{const id=ex.part==='v'?'list-v':'list-g'+ex.sub;$('#'+id).append(card(ex))});
+function renderDialog(){Object.keys(MAX).forEach(k=>{if(/^3\./.test(k))delete MAX[k]});const l=$('#list-d');l.innerHTML='';DIA[S.topic].forEach(ex=>l.append(card(ex)));$$('.topic').forEach(t=>t.setAttribute('aria-pressed',t.dataset.t===S.topic));applyFilter();updateAll()}
+$$('.topic').forEach(t=>t.onclick=()=>{S.topic=t.dataset.t;save();renderDialog()});
+const allEx=()=>[...EX,...DIA[S.topic]];
+
+/* filters */
+$$('.filter').forEach(f=>{f.innerHTML='<span style="align-self:center;font-weight:800;margin-right:4px">Zeige:</span>'+[['all','Alle'],['1','●○○ Basis'],['2','●●○ Aufbau'],['3','●●● Profi']].map(([v,l])=>`<button type="button" data-f="${v}">${l}</button>`).join('');
+ f.onclick=e=>{const btn=e.target.closest('button');if(!btn)return;S.filters[f.dataset.part]=btn.dataset.f;save();applyFilter()}});
+function applyFilter(){$$('.filter').forEach(f=>{const v=S.filters[f.dataset.part]||'all';$$('button',f).forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===v));const sec=f.closest('.view');$$('.ex',sec).forEach(x=>x.classList.toggle('hide',v!=='all'&&x.dataset.lv!==v))})}
+
+/* ================= PROGRESS / RESULTS ================= */
+const sumPart=pt=>{let p=0,m=0;allEx().filter(e=>e.part===pt).forEach(e=>{m+=MAX[e.id]||0;const s=S.scores[e.id];if(s)p+=Math.min(s.p,MAX[e.id]||s.m)});return[p,m]};
+const AREAS=[['voc','Vokabeln','Lerne die Vokabeln von Unit 2 nochmal: Buch S. 246–250. Decke die deutsche Spalte ab und schreibe die Wörter auf.'],['adj','Adjektiv oder Adverb','Wiederhole G3 im Buch S. 178/179 und dein AB 2. Merke: Adverbien beschreiben, wie jemand etwas tut.'],['comp','Steigerung','Wiederhole G4 und G5 im Buch S. 180–183 und deine AB 3 und AB 4. Lerne die unregelmäßigen Formen good – better – the best und bad – worse – the worst.'],['poss','Possessivpronomen','Wiederhole G6 im Buch S. 184. Merke: mine, yours, hers … stehen ohne Nomen.'],['dia','Dialog schreiben','Lies die Language help vom Dialog-AB nochmal und lerne drei Satzanfänge auswendig.']];
+function areaScore(a){let p=0,m=0,t=0;allEx().filter(e=>e.area===a).forEach(e=>{m+=MAX[e.id]||0;const s=S.scores[e.id];if(s){p+=Math.min(s.p,MAX[e.id]||s.m);t++}});return{p,m,t}}
+function updateAll(){
+ let P=0,M=0;['v','g','d'].forEach(k=>{const[p,m]=sumPart(k);P+=p;M+=m});
+ const pc=M?Math.round(P/M*100):0;$('#meterBar').style.width=pc+'%';$('#meterTxt').textContent=pc+' %';
+ $('#partCards').innerHTML=Object.entries(PARTS).map(([k,o],i)=>{const[p,m]=sumPart(k);const r=m?Math.round(p/m*100):0;return `<button class="pcard ${o.c}" type="button" data-go="${o.view}"><span class="n">${i+1}</span><h2>${o.n}</h2><span style="color:var(--mut);font-weight:800">ca. ${o.min} Minuten</span><ul>${o.sub.map(s=>`<li>${s}</li>`).join('')}</ul><div class="bar"><i style="width:${r}%"></i></div><small style="font-weight:800">${p} von ${m} Punkten</small></button>`}).join('');
+ if($('#v-auswertung').classList.contains('on'))renderRes()}
+function renderRes(){
+ const rows=AREAS.map(([k,n,tip])=>({k,n,tip,...areaScore(k)}));
+ const recs=rows.filter(r=>r.t===0||r.p/r.m<.75);
+ $('#resBox').innerHTML=`<h3 style="font-size:26px">Deine Bereiche</h3>${rows.map(r=>{const pc=r.m?Math.round(r.p/r.m*100):0;return `<div class="area"><span>${r.n}</span><div class="bar"><i style="width:${pc}%;background:${pc>=75?'var(--ok)':pc>=50?'var(--or)':'var(--no)'}"></i></div><span>${pc} %</span></div>`}).join('')}
+ <h3 style="font-size:26px;margin-top:16px">Das solltest du noch üben</h3>
+ <ul class="recs">${recs.length?recs.map(r=>`<li><b>${r.n}${r.t===0?' (noch nicht bearbeitet)':''}:</b> ${r.tip}</li>`).join(''):'<li class="good"><b>Klasse!</b> In allen Bereichen hast du mindestens 75 %. Du bist gut vorbereitet. Mach zum Schluss noch einmal die ●●● Profi-Aufgaben.</li>'}</ul>
+ <h3 style="font-size:26px;margin-top:16px">Alle Aufgaben</h3>
+ <div class="scroll"><table class="sc"><thead><tr><th>Nr.</th><th>Aufgabe</th><th>Niveau</th><th>Punkte</th></tr></thead><tbody>${allEx().map(e=>{const s=S.scores[e.id];return `<tr><td>${e.id.replace(/[fk]$/,'')}</td><td><a href="#" data-jump="${e.id}" style="color:inherit">${e.title}</a></td><td>${LV[e.lv][0]}</td><td>${s?Math.min(s.p,MAX[e.id])+' / '+MAX[e.id]:'–'}</td></tr>`}).join('')}</tbody></table></div>
+ <div class="act"><button class="btn ghost" id="resetAll" type="button">Alle Punkte löschen</button></div>`;
+ $('#resetAll').onclick=e=>{if(e.target.dataset.sure){S.scores={};save();$$('[id^="pts-"]').forEach(x=>x.textContent='');updateAll();renderRes()}else{e.target.dataset.sure=1;e.target.textContent='Wirklich alles löschen? Nochmal klicken.'}};
+ $$('[data-jump]',$('#resBox')).forEach(a=>a.onclick=ev=>{ev.preventDefault();const ex=allEx().find(x=>x.id===a.dataset.jump);go(ex.part==='v'?'vokabeln':ex.part==='g'?'grammatik':'dialog');const el=$('#ex-'+ex.id.replace('.','-'));S.filters[ex.part]='all';applyFilter();setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),50)})}
+
+/* ================= NAV ================= */
+const VIEWS=['start','vokabeln','grammatik','dialog','auswertung'];
+function go(v,noHash){if(!VIEWS.includes(v))v='start';$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));if(v==='auswertung')renderRes();if(!noHash&&location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const t=e.target.closest('#tabs button');if(t)go(t.dataset.v);const a=e.target.closest('.subnav a');if(a){e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1),true));
+
+/* ================= TIMER ================= */
+let left=3600,tick=null;
+const showT=()=>{$('#timerTxt').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')};
+$('#timerBtn').onclick=()=>{if(tick){clearInterval(tick);tick=null;$('#timerIc').textContent='▶'}else{if(left<=0)left=3600;tick=setInterval(()=>{left--;showT();if(left<=0){clearInterval(tick);tick=null;$('#timerTxt').textContent='Zeit um!';$('#timerIc').textContent='↺'}},1000);$('#timerIc').textContent='❚❚'}};
+
+/* ================= GATE & INTRO ================= */
+document.body.style.overflow='hidden';
+$('#gateForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#pw').value.trim().toUpperCase();if(v==='F115'){$('#gate').remove();$('#intro').style.display='grid';$('#agree').focus()}else{const f=$('#gateForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('#pwErr').textContent='Das Passwort stimmt nicht. Versuche es nochmal.';$('#pw').select()}});
+$('#agree').onchange=e=>{$('#startBtn').disabled=!e.target.checked};
+$('#startBtn').onclick=()=>{$('#intro').style.display='none';document.body.style.overflow='';go(location.hash.slice(1)||'start')};
+$('#helpBtn').onclick=()=>{$('#intro').style.display='grid';document.body.style.overflow='hidden';$('#agree').checked=true;$('#startBtn').disabled=false;$('#startBtn').textContent='Weiter üben'};
+
+renderDialog();applyFilter();updateAll();go(location.hash.slice(1)||'start',true);
+}
+</script>
+</body>
+</html>
